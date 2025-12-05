@@ -1,15 +1,6 @@
 name: readme
 
-on:
-  pull_request:
-    paths:
-      - ".github/workflows/readme.yml"
-      - ".readme"
-      - "Cargo.lock"
-      - "README.md"
-  push:
-    branches: master
-
+on: push
 defaults:
   run:
     working-directory: ".readme"
@@ -20,7 +11,7 @@ env:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: RustCrypto/actions/cargo-cache@master

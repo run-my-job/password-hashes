@@ -1,14 +1,6 @@
 name: argon2
 
-on:
-  pull_request:
-    paths:
-      - ".github/workflows/argon2.yml"
-      - "argon2/**"
-      - "Cargo.*"
-  push:
-    branches: master
-
+on: push
 defaults:
   run:
     working-directory: argon2
@@ -19,7 +11,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         rust:
@@ -36,7 +28,8 @@ jobs:
           toolchain: ${{ matrix.rust }}
           targets: ${{ matrix.target }}
       - run: cargo build --target ${{ matrix.target }} --no-default-features
-      - run: cargo build --target ${{ matrix.target }} --no-default-features --features password-hash
+      - run: cargo build --target ${{ matrix.target }} --no-default-features 
+          --features password-hash
       - run: cargo build --target ${{ matrix.target }}
       - run: cargo build --target ${{ matrix.target }} --features zeroize
 
@@ -47,7 +40,7 @@ jobs:
       working-directory: ${{ github.workflow }}
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         include:
@@ -78,7 +71,7 @@ jobs:
       - run: cargo test --all-features
 
   careful:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@nightly
@@ -93,7 +86,7 @@ jobs:
             rust: 1.85.0 # MSRV
           - target: powerpc-unknown-linux-gnu
             rust: stable
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: ${{ matrix.deps }}

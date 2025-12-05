@@ -1,13 +1,6 @@
 name: balloon-hash
 
-on:
-  pull_request:
-    paths:
-      - "balloon-hash/**"
-      - "Cargo.*"
-  push:
-    branches: master
-
+on: push
 defaults:
   run:
     working-directory: balloon-hash
@@ -18,7 +11,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         rust:
@@ -34,8 +27,10 @@ jobs:
         with:
           toolchain: ${{ matrix.rust }}
           targets: ${{ matrix.target }}
-      - run: cargo build --target ${{ matrix.target }} --release --no-default-features
-      - run: cargo build --target ${{ matrix.target }} --release --no-default-features --features password-hash
+      - run: cargo build --target ${{ matrix.target }} --release 
+          --no-default-features
+      - run: cargo build --target ${{ matrix.target }} --release 
+          --no-default-features --features password-hash
       - run: cargo build --target ${{ matrix.target }} --release
 
   minimal-versions:
@@ -45,7 +40,7 @@ jobs:
       working-directory: ${{ github.workflow }}
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         rust:

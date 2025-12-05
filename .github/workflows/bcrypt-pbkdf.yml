@@ -1,13 +1,6 @@
 name: bcrypt-pbkdf
 
-on:
-  pull_request:
-    paths:
-      - "bcrypt-pbkdf/**"
-      - "Cargo.*"
-  push:
-    branches: master
-
+on: push
 defaults:
   run:
     working-directory: bcrypt-pbkdf
@@ -18,7 +11,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         rust:
@@ -41,10 +34,10 @@ jobs:
     if: false
     uses: RustCrypto/actions/.github/workflows/minimal-versions.yml@master
     with:
-        working-directory: ${{ github.workflow }}
+      working-directory: ${{ github.workflow }}
 
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
         rust:

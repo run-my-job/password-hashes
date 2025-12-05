@@ -1,21 +1,9 @@
 name: Security Audit
-on:
-  pull_request:
-    paths:
-      - .github/workflows/security-audit.yml
-      - Cargo.lock
-  push:
-    branches: master
-    paths:
-      - .github/workflows/security-audit.yml
-      - Cargo.lock
-  schedule:
-    - cron: "0 0 * * *"
-
+on: push
 jobs:
   security_audit:
     name: Security Audit
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: RustCrypto/actions/cargo-cache@master
